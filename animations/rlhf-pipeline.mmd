@@ -1,0 +1,24 @@
+flowchart LR
+    S["Samples from π₀"] --> L["Human / gold labels<br/>P(a ≻ b) = σ(R(a) − R(b))"]
+    L --> RM["Bradley–Terry reward model<br/>R_hat = R_gold + ε"]
+    RM ==> OPT
+    subgraph OPT["Optimizer"]
+        direction TB
+        B["Best-of-n:<br/>keep argmax R_hat of n samples"]
+        R["RL:<br/>max E[R_hat] − β KL(π ‖ π₀)"]
+    end
+    OPT ==> P["Policy π"]
+    RM -.- N["ε small on π₀'s support,<br/>large off it"]
+    V["Verifier: ε = 0"] -. "RLVR replaces R_hat" .-> OPT
+    P -.- O["Online RLHF: label π's samples,<br/>retrain R_hat"]
+
+    classDef input fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+    classDef process fill:#e5dbff,stroke:#5f3dc4,color:#1a1a1a
+    classDef output fill:#c5f6fa,stroke:#0c8599,color:#1a1a1a
+    classDef note fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+    classDef aux fill:#f1f3f5,stroke:#868e96,color:#495057
+    class S,L input
+    class RM,B,R process
+    class P output
+    class N note
+    class V,O aux

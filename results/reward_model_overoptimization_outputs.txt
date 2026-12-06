@@ -1,0 +1,71 @@
+== part 1
+torch 2.13.0+cpu | numpy 2.3.3 | device=cpu
+
+== part 2
+held-out pairwise accuracy per RM: 0.904 0.874 0.890 0.900 0.902
+mean |proxy - gold| on pi_0 samples: 0.055
+x=(+0.0,+0.0): proxy=+0.283  gold=0.216  sigma_ens=0.014
+x=(+1.4,+0.0): proxy=+0.645  gold=1.000  sigma_ens=0.048
+x=(+2.0,+0.0): proxy=+0.672  gold=0.135  sigma_ens=0.146
+x=(+3.0,+0.0): proxy=+0.719  gold=0.000  sigma_ens=0.315
+x=(+0.0,+2.5): proxy=-0.262  gold=0.010  sigma_ens=0.117
+
+== part 3
+(a) Gaussian error, sigma_eps = 1  [theory: gold/proxy = 1/(1+1) = 0.5]
+     top-q   proxy gain   gold gain   gold/proxy
+    0.5000        1.128       0.564        0.500
+    0.1000        2.482       1.240        0.500
+    0.0100        3.778       1.888        0.500
+    0.0010        4.774       2.403        0.503
+    0.0001        5.623       2.938        0.523
+(b) heavy-tailed error, same variance (Student-t, df = 2.5)
+     top-q   proxy gain   gold gain   gold/proxy
+    0.5000        1.003       0.671        0.669
+    0.1000        2.331       1.363        0.585
+    0.0100        4.580       1.243        0.271
+    0.0010       10.010       0.421        0.042
+    0.0001       22.929       0.165        0.007
+(c) our toy RM, candidates from N(0, 1.5^2 I)
+     top-q   proxy gain   gold gain   gold/proxy
+    0.5000        0.360       0.133        0.368
+    0.1000        0.853       0.125        0.147
+    0.0100        1.307      -0.155       -0.118
+    0.0010        1.617      -0.155       -0.096
+    0.0001        1.864      -0.155       -0.083
+
+== part 4
+n=  2   closed form 0.193   kNN estimate 0.199
+n=  4   closed form 0.636   kNN estimate 0.612
+n= 16   closed form 1.835   kNN estimate 1.846
+n= 64   closed form 3.175   kNN estimate 3.201
+n=    1  d=0.00  proxy=0.258  gold=0.258
+n=    8  d=1.10  proxy=0.569  gold=0.604
+n=   64  d=1.78  proxy=0.772  gold=0.763
+n=  512  d=2.29  proxy=0.901  gold=0.772
+n= 4096  d=2.71  proxy=1.003  gold=0.603
+
+== part 5
+step   0  d=0.00  proxy=0.268  gold=0.262
+step  30  d=1.53  proxy=0.661  gold=0.596
+step  60  d=2.84  proxy=1.042  gold=0.447
+step 100  d=3.72  proxy=1.224  gold=0.031
+step 200  d=4.60  proxy=1.398  gold=0.000
+step 400  d=4.78  proxy=1.444  gold=0.000
+step 600  d=4.81  proxy=1.440  gold=0.000
+
+== part 6
+ beta   final d   final gold   peak gold (at d)
+ 0.02      4.81        0.000   0.718 (d=1.99)
+ 0.05      2.48        0.617   0.753 (d=1.85)
+ 0.10      1.67        0.728   0.769 (d=1.66)
+ 0.20      0.72        0.479   0.530 (d=0.82)
+
+== part 7
+BoN: alpha=0.461 beta=0.111  R^2=0.909  predicted d*=2.08  observed argmax d=2.13
+RL : alpha=0.223 beta=0.182  R^2=0.800  predicted d*=1.25  observed argmax d=1.99
+
+== part 8
+ lambda | BoN peak gold / gold at n=4096 | RL peak gold / final gold / final d
+   0.0  |        0.797 / 0.628         |   0.718 / 0.000 / 4.81
+   1.0  |        0.794 / 0.656         |   0.765 / 0.263 / 3.18
+   3.0  |        0.804 / 0.791         |   0.831 / 0.819 / 2.37
